@@ -31,12 +31,12 @@ public class PopupMenu extends JPopupMenu {
     private static final long serialVersionUID = 1L;
     static final Color LATAR  = new Color(255, 255, 254);
     static final Color LATAR_PEJAL = LATAR;
-    static final Color GARIS  = new Color(22, 160, 93, 40);
+    static final Color GARIS  = new Color(15, 118, 110, 55);
     static final int   ARC    = 18;
     private static final String KUNCI = "widget.PopupMenu.gaya";
     private static final String KOTAK = "widget.PopupMenu.kotak";
 
-    static final Color PEMISAH = new Color(228, 239, 232);
+    static final Color PEMISAH = new Color(0xD6EAE7);
 
     private static final AbstractBorder BORDER = new BorderPopup();
     private static final SeparatorUI UI_PEMISAH = new PemisahUI();
