@@ -5,3 +5,5 @@ dist/
 *.wps
 *.xls
 *.csv
+Database/sik_migas*.sql
+!Database/*_additive.sql
