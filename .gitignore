@@ -1,0 +1,7 @@
+build/
+dist/
+**/nbproject/private/
+*.pdf
+*.wps
+*.xls
+*.csv
