@@ -27,9 +27,9 @@ import javax.swing.table.TableColumnModel;
 
 public class Table extends JTable {
     private static final long serialVersionUID = 3L;
-    static final Color AKSEN        = new Color(22, 160, 93);     
+    static final Color AKSEN        = new Color(15, 118, 110);
     static final Color PILIH_PASIF  = new Color(220, 234, 226);   
-    static final Color LAPIS_CUSTOM = new Color(22, 160, 93, 28); 
+    static final Color LAPIS_CUSTOM = new Color(15, 118, 110, 28);
     static final Color TEKS         = new Color(50, 50, 50);
     static final Color GARIS_BARIS  = new Color(228, 235, 230);   
     static final Color GARIS_KOLOM  = new Color(238, 242, 239);   

@@ -19,10 +19,10 @@
             </Property>
             <Property name="name" type="java.lang.String" value="internalFrame2" noResource="true"/>
             <Property name="warnaAtas" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="6a" green="a8" red="0" type="rgb"/>
+              <Color blue="a6" green="b8" red="14" type="rgb"/>
             </Property>
             <Property name="warnaBawah" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="60" green="9e" red="0" type="rgb"/>
+              <Color blue="88" green="94" red="d" type="rgb"/>
             </Property>
           </Properties>
           <Constraints>
@@ -42,7 +42,7 @@
                     <TitledBorder title=":: Silahkan Anda Login ::">
                       <Border PropertyName="innerBorder" info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                         <LineBorder roundedCorners="true">
-                          <Color PropertyName="color" blue="5a" green="7d" red="64" type="rgb"/>
+                          <Color PropertyName="color" blue="6e" green="76" red="f" type="rgb"/>
                         </LineBorder>
                       </Border>
                       <Font PropertyName="font" name="Tahoma" size="11" style="2"/>
@@ -53,10 +53,10 @@
                 <Property name="name" type="java.lang.String" value="internalFrame3" noResource="true"/>
                 <Property name="requestFocusEnabled" type="boolean" value="false"/>
                 <Property name="warnaAtas" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="c7" green="e7" red="c7" type="rgb"/>
+                  <Color blue="f5" green="f8" red="e8" type="rgb"/>
                 </Property>
                 <Property name="warnaBawah" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="eb" green="f8" red="eb" type="rgb"/>
+                  <Color blue="e9" green="ee" red="cc" type="rgb"/>
                 </Property>
               </Properties>
               <Constraints>
@@ -72,19 +72,19 @@
                 <Container class="usu.widget.glass.PanelGlass" name="panelGlass1">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" id="red" palette="1" red="ff" type="palette"/>
+                      <Color blue="f5" green="f8" red="e8" type="rgb"/>
                     </Property>
                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                         <LineBorder>
-                          <Color PropertyName="color" blue="64" green="af" red="af" type="rgb"/>
+                          <Color PropertyName="color" blue="6e" green="76" red="f" type="rgb"/>
                         </LineBorder>
                       </Border>
                     </Property>
                     <Property name="opaqueImage" type="boolean" value="false"/>
                     <Property name="round" type="boolean" value="false"/>
                     <Property name="warna" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="d2" green="ff" red="ff" type="rgb"/>
+                      <Color blue="f5" green="f8" red="e8" type="rgb"/>
                     </Property>
                   </Properties>
                   <Constraints>

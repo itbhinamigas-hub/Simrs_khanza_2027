@@ -53259,7 +53259,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private void initKhanza3() {
         btnKirimNutritionOrderSatuSehat = new widget.ButtonBig();
         btnKirimNutritionOrderSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
-        btnKirimNutritionOrderSatuSehat.setText("Kirim Permintaan Diet Satu Sehat");
+        btnKirimNutritionOrderSatuSehat.setText("Kirim Nutrition Order Satu Sehat");
         btnKirimNutritionOrderSatuSehat.setIconTextGap(0);
         btnKirimNutritionOrderSatuSehat.setName("btnKirimNutritionOrderSatuSehat");
         btnKirimNutritionOrderSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
