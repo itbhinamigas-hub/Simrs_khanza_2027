@@ -14,7 +14,7 @@ Setiap commit terbaru dari repository utama yang ditinjau atau diterapkan ke pro
 - Validasi atau pengujian yang dijalankan dan hasilnya.
 - Status penerapan dan, jika tersedia, commit hasil kustomisasi pada repository ini.
 
-Belum ada sinkronisasi commit upstream yang dicatat dalam dokumen ini. Entri riwayat ditambahkan saat commit upstream ditinjau atau diterapkan.
+Riwayat peninjauan dan penerapan commit upstream terbaru dicatat pada bagian pemeriksaan repo upstream di bawah.
 
 ## Dialog login
 
@@ -70,10 +70,39 @@ Repo upstream: [mas-elkhanza/SIMRS-Khanza](https://github.com/mas-elkhanza/SIMRS
 - Seluruh 19 pasangan kode/nama diet pada dump lama cocok dengan data fallback di migrasi. Pemeriksaan statis menemukan tidak ada perintah `DROP`, `DELETE`, atau `TRUNCATE`.
 - Migrasi belum dijalankan pada server MySQL/Navicat; hasil runtime perlu dikonfirmasi setelah file migrasi diterapkan.
 
+## Sinkronisasi repo upstream - PCRA dan RKO
+
+Tanggal pemeriksaan: 31 Desember 2026
+Repo upstream: [mas-elkhanza/SIMRS-Khanza](https://github.com/mas-elkhanza/SIMRS-Khanza)
+HEAD upstream: [`c279fa7a2f9ca6134676d511749db3d41bcafc5c`](https://github.com/mas-elkhanza/SIMRS-Khanza/commit/c279fa7a2f9ca6134676d511749db3d41bcafc5c)
+Update upstream terakhir yang diterapkan ke project lokal: commit [`6c1b7945fbd7e22dc93cdb6a4f0da104b62f267e`](https://github.com/mas-elkhanza/SIMRS-Khanza/commit/6c1b7945fbd7e22dc93cdb6a4f0da104b62f267e), diterapkan pada **31 Desember 2026 (WIB)**.
+
+### Commit setelah baseline sebelumnya
+
+- [`6c1b7945fbd7e22dc93cdb6a4f0da104b62f267e`](https://github.com/mas-elkhanza/SIMRS-Khanza/commit/6c1b7945fbd7e22dc93cdb6a4f0da104b62f267e), 30 Desember 2026 14:03:53 UTC, `Belum fix, PCRA` — **diterapkan secara selektif**. Diterapkan perubahan source lintas Java/PHP/JavaScript, form, serta template laporan Jasper. Mencakup akses Rencana Kebutuhan Obat (RKO), tabel VEN, dan perbaikan pada modul Satu Sehat/PCRA dan webapps. File laporan hasil ekspor HTML, cache `.iyem`, output `.class`, direktori `build`/`dist`, serta `nbproject/private` tidak disalin karena berupa data runtime, artefak build, atau konfigurasi IDE lokal. Template Excel `FormatRencanaKebutuhanObat.xls` disertakan; `.gitignore` tetap mengabaikan ekspor `.xls` lain.
+- [`5943d760810dbc561ea6705d97235a6089933b9a`](https://github.com/mas-elkhanza/SIMRS-Khanza/commit/5943d760810dbc561ea6705d97235a6089933b9a), 30 Desember 2026 14:06:31 UTC, `Belum fix, PCRA` — **tidak relevan untuk source**. Hanya mengubah waktu selesai pada header dump `sik.sql`; tidak diterapkan.
+- [`c279fa7a2f9ca6134676d511749db3d41bcafc5c`](https://github.com/mas-elkhanza/SIMRS-Khanza/commit/c279fa7a2f9ca6134676d511749db3d41bcafc5c), 30 Desember 2026 14:11:14 UTC, `Belum fix, PCRA` — **tidak diterapkan pada dump data**. Hanya mengubah satu baris data contoh di `sik.sql`; dump lokal dipertahankan.
+
+### Penyesuaian dan skema database
+
+- `src/setting/DlgUser.java` menerima izin RKO dari upstream; label lokal `Kirim Nutrition Order Satu Sehat` dipertahankan. Perubahan akses RKO pada `DlgUpdateUser.java` dan `frmUtama.java` ikut diterapkan.
+- `frmUtama.form` lokal sudah memuat tanggal `30/12/2026` dari upstream dan kustomisasi warna login tetap dipertahankan.
+- `sik.sql` tidak ditimpa. Tiga tabel skema upstream (`rencana_kebutuhan_obat`, `detail_rencana_kebutuhan_obat`, `ven_barang_medis`) dan kolom izin `user.rencana_kebutuhan_obat` ditambahkan secara idempoten di file terpisah [sik_migas_additive2.sql](Database/sik_migas_additive2.sql), tanpa menyalin baris data contoh. File ini dijalankan setelah migrasi [sik_migas202612301300_additive.sql](Database/sik_migas202612301300_additive.sql).
+- Migrasi tetap mempertahankan skema/data lokal dan migration mapping diet. `.gitignore` mengecualikan dump SQL lokal, tetapi mengizinkan kedua file migrasi additive serta template RKO.
+
+### Validasi dan status
+
+- Dry-run patch upstream berhasil; penerapan perubahan source/resource berakhir dengan exit code 0.
+- 48 form NetBeans `.form` dan 506 template `.jrxml` yang berubah berhasil diparse sebagai XML.
+- `src/inventory/DlgDaruratStok.java` sama byte-per-byte dengan file upstream pada HEAD.
+- `git diff --check` menemukan 311 temuan whitespace pada baris upstream (110 trailing whitespace dan 201 spasi sebelum tab); tidak dilakukan format massal agar perubahan tetap terbatas.
+- Build penuh belum dijalankan karena `ant` tidak tersedia. Migrasi belum dijalankan pada MySQL; runtime RKO tetap perlu divalidasi setelah migrasi diterapkan.
+- Commit upstream yang sudah ditinjau sampai HEAD: `c279fa7a2f9ca6134676d511749db3d41bcafc5c`. Tidak ada commit setelah baseline yang berstatus tertunda. Belum dibuat commit lokal.
+
 ### Panduan sinkronisasi upstream untuk agent berikutnya
 
-- Baseline upstream yang sudah diterapkan adalah `b466f50655f033cbe645390c2a34c59f2f73cbb7`.
-- Saat pemeriksaan 30 Desember 2026, HEAD upstream sama dengan baseline tersebut; jumlah commit upstream yang belum diterapkan: **0**.
+- Baseline upstream yang sudah ditinjau sampai HEAD adalah `c279fa7a2f9ca6134676d511749db3d41bcafc5c`.
+- Pada pemeriksaan 30 Desember 2026 sebelum sinkronisasi ini, HEAD upstream sama dengan baseline saat itu (`b466f50655f033cbe645390c2a34c59f2f73cbb7`) dan belum ada commit tertunda.
 - Pada pemeriksaan berikutnya, ambil HEAD dan daftar commit terbaru dari repo upstream. Hitung commit setelah baseline ini; jangan memakai ancestry Git lokal sebagai penentu karena riwayat project lokal berupa snapshot `Initial commit`.
 - Bandingkan perubahan tiap commit dengan isi lokal. Tandai sebagai `sudah ada di snapshot`, `diterapkan`, `tidak relevan`, atau `tertunda`; catat hash, file/fitur, alasan, dan bukti singkatnya. Commit yang sudah ada di snapshot tetap dihitung sudah diterapkan walaupun tidak tampak sebagai ancestor di Git lokal.
 - Jumlah yang belum diterapkan adalah jumlah commit berstatus `tertunda`. Perbarui baseline hanya setelah seluruh commit di antaranya sudah ditinjau dan statusnya dicatat; jangan menganggap commit upstream baru otomatis sudah diterapkan.

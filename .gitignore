@@ -4,6 +4,8 @@ dist/
 *.pdf
 *.wps
 *.xls
+!/FormatRencanaKebutuhanObat.xls
 *.csv
 Database/sik_migas*.sql
 !Database/*_additive.sql
+!Database/sik_migas_additive2.sql
