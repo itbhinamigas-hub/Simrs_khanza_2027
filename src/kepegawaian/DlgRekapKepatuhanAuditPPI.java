@@ -1145,7 +1145,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorAPD.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorAPD.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAPD.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAPD.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAPD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAPD.setSelected(true);
         ChkAccorAPD.setFocusable(false);
@@ -1239,7 +1239,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorFasilitasAPD.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorFasilitasAPD.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorFasilitasAPD.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorFasilitasAPD.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorFasilitasAPD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorFasilitasAPD.setSelected(true);
         ChkAccorFasilitasAPD.setFocusable(false);
@@ -1297,7 +1297,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorBendaTajam.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorBendaTajam.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorBendaTajam.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorBendaTajam.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorBendaTajam.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorBendaTajam.setSelected(true);
         ChkAccorBendaTajam.setFocusable(false);
@@ -1355,7 +1355,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorLimbah.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorLimbah.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorLimbah.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorLimbah.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorLimbah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorLimbah.setSelected(true);
         ChkAccorLimbah.setFocusable(false);
@@ -1413,7 +1413,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorLimbahCair.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorLimbahCair.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorLimbahCair.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorLimbahCair.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorLimbahCair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorLimbahCair.setSelected(true);
         ChkAccorLimbahCair.setFocusable(false);
@@ -1471,7 +1471,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorDarah.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorDarah.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorDarah.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorDarah.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorDarah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorDarah.setSelected(true);
         ChkAccorDarah.setFocusable(false);
@@ -1529,7 +1529,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorPenempatanPasien.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorPenempatanPasien.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorPenempatanPasien.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorPenempatanPasien.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorPenempatanPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorPenempatanPasien.setSelected(true);
         ChkAccorPenempatanPasien.setFocusable(false);
@@ -1587,7 +1587,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorLinenKotor.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorLinenKotor.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorLinenKotor.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorLinenKotor.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorLinenKotor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorLinenKotor.setSelected(true);
         ChkAccorLinenKotor.setFocusable(false);
@@ -1645,7 +1645,7 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
         PanelAccorSterilisasi.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorSterilisasi.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorSterilisasi.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorSterilisasi.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorSterilisasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorSterilisasi.setSelected(true);
         ChkAccorSterilisasi.setFocusable(false);

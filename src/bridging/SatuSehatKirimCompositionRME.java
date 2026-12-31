@@ -34956,7 +34956,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorIGDPrimer.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorIGDPrimer.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorIGDPrimer.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorIGDPrimer.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorIGDPrimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorIGDPrimer.setSelected(true);
         ChkAccorIGDPrimer.setFocusable(false);
@@ -35018,7 +35018,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorIGDSekunder.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorIGDSekunder.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorIGDSekunder.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorIGDSekunder.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorIGDSekunder.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorIGDSekunder.setSelected(true);
         ChkAccorIGDSekunder.setFocusable(false);
@@ -35100,7 +35100,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanIGD.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanIGD.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanIGD.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanIGD.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanIGD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanIGD.setSelected(true);
         ChkAccorAwalKeperawatanIGD.setFocusable(false);
@@ -35162,7 +35162,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanRalan.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanRalan.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanRalan.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanRalan.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanRalan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanRalan.setSelected(true);
         ChkAccorAwalKeperawatanRalan.setFocusable(false);
@@ -35224,7 +35224,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanGigi.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanGigi.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanGigi.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanGigi.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanGigi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanGigi.setSelected(true);
         ChkAccorAwalKeperawatanGigi.setFocusable(false);
@@ -35286,7 +35286,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanBayi.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanBayi.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanBayi.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanBayi.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanBayi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanBayi.setSelected(true);
         ChkAccorAwalKeperawatanBayi.setFocusable(false);
@@ -35348,7 +35348,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanKandungan.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanKandungan.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanKandungan.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanKandungan.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanKandungan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanKandungan.setSelected(true);
         ChkAccorAwalKeperawatanKandungan.setFocusable(false);
@@ -35410,7 +35410,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanPsikiatri.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanPsikiatri.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanPsikiatri.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanPsikiatri.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanPsikiatri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanPsikiatri.setSelected(true);
         ChkAccorAwalKeperawatanPsikiatri.setFocusable(false);
@@ -35472,7 +35472,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanGeriatri.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanGeriatri.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanGeriatri.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanGeriatri.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanGeriatri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanGeriatri.setSelected(true);
         ChkAccorAwalKeperawatanGeriatri.setFocusable(false);
@@ -35934,7 +35934,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorMedisRalanGigi.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorMedisRalanGigi.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorMedisRalanGigi.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorMedisRalanGigi.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorMedisRalanGigi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorMedisRalanGigi.setSelected(true);
         ChkAccorMedisRalanGigi.setFocusable(false);
@@ -36092,7 +36092,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanRanap.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanRanap.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanRanap.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanRanap.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanRanap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanRanap.setSelected(true);
         ChkAccorAwalKeperawatanRanap.setFocusable(false);
@@ -36154,7 +36154,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanKandunganRanap.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanKandunganRanap.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanKandunganRanap.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanKandunganRanap.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanKandunganRanap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanKandunganRanap.setSelected(true);
         ChkAccorAwalKeperawatanKandunganRanap.setFocusable(false);
@@ -36264,7 +36264,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanRanapBayi.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanRanapBayi.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanRanapBayi.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanRanapBayi.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanRanapBayi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanRanapBayi.setSelected(true);
         ChkAccorAwalKeperawatanRanapBayi.setFocusable(false);
@@ -38662,7 +38662,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorRekonsiliasiObat.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorRekonsiliasiObat.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorRekonsiliasiObat.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorRekonsiliasiObat.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorRekonsiliasiObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorRekonsiliasiObat.setSelected(true);
         ChkAccorRekonsiliasiObat.setFocusable(false);
@@ -38756,7 +38756,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorLaporanMESO.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorLaporanMESO.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorLaporanMESO.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorLaporanMESO.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorLaporanMESO.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorLaporanMESO.setSelected(true);
         ChkAccorLaporanMESO.setFocusable(false);
@@ -38946,7 +38946,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanIntensifDewasa.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanIntensifDewasa.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanIntensifDewasa.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanIntensifDewasa.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanIntensifDewasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanIntensifDewasa.setSelected(true);
         ChkAccorAwalKeperawatanIntensifDewasa.setFocusable(false);
@@ -39008,7 +39008,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanIntensifAnak.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanIntensifAnak.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanIntensifAnak.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanIntensifAnak.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanIntensifAnak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanIntensifAnak.setSelected(true);
         ChkAccorAwalKeperawatanIntensifAnak.setFocusable(false);
@@ -39070,7 +39070,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanIntensifNeonatus.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanIntensifNeonatus.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanIntensifNeonatus.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanIntensifNeonatus.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanIntensifNeonatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanIntensifNeonatus.setSelected(true);
         ChkAccorAwalKeperawatanIntensifNeonatus.setFocusable(false);
@@ -39132,7 +39132,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         PanelAccorAwalKeperawatanRanapNeonatus.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccorAwalKeperawatanRanapNeonatus.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorAwalKeperawatanRanapNeonatus.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanRanapNeonatus.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorAwalKeperawatanRanapNeonatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorAwalKeperawatanRanapNeonatus.setSelected(true);
         ChkAccorAwalKeperawatanRanapNeonatus.setFocusable(false);

@@ -54,7 +54,7 @@ public class Table extends JTable {
         setOpaque(false);   
 
         getTableHeader().setForeground(new Color(50, 50, 50));
-        getTableHeader().setBackground(new Color(255, 250, 250));
+        getTableHeader().setBackground(new Color(245, 250, 245));
         getTableHeader().setBorder(BorderFactory.createEmptyBorder());
         getTableHeader().setFont(new Font("Tahoma", Font.PLAIN, 11));
         getTableHeader().setDefaultRenderer(new HeaderFlat());
@@ -275,9 +275,9 @@ public class Table extends JTable {
     private static class HeaderFlat extends DefaultTableCellRenderer {
 
         private static final long serialVersionUID = 1L;
-        private static final Color LATAR    = new Color(255, 250, 250);
-        private static final Color PEMISAH  = new Color(0xE2D9D9);
-        private static final Color GARIS_BW = new Color(0xD9CFCF);
+        private static final Color LATAR    = new Color(245, 250, 245);
+        private static final Color PEMISAH  = new Color(0xE2EBE6);
+        private static final Color GARIS_BW = new Color(0xD9E5DF);
         private Border padding;
 
         private Border padding() {

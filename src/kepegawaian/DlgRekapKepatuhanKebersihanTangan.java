@@ -434,7 +434,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         PanelAccorKepatuhan.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorKepatuhan.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorKepatuhan.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorKepatuhan.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorKepatuhan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorKepatuhan.setSelected(true);
         ChkAccorKepatuhan.setFocusable(false);
@@ -520,7 +520,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         PanelAccorFasilitas.setPreferredSize(new java.awt.Dimension(560, 43));
         PanelAccorFasilitas.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorFasilitas.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorFasilitas.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorFasilitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorFasilitas.setSelected(true);
         ChkAccorFasilitas.setFocusable(false);

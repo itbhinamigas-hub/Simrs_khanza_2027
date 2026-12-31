@@ -704,7 +704,7 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         PanelAccorIADP.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorIADP.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorIADP.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorIADP.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorIADP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorIADP.setSelected(true);
         ChkAccorIADP.setFocusable(false);
@@ -790,7 +790,7 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         PanelAccorIDO.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorIDO.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorIDO.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorIDO.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorIDO.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorIDO.setSelected(true);
         ChkAccorIDO.setFocusable(false);
@@ -848,7 +848,7 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         PanelAccorISK.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorISK.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorISK.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorISK.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorISK.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorISK.setSelected(true);
         ChkAccorISK.setFocusable(false);
@@ -906,7 +906,7 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         PanelAccorPLABSI.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorPLABSI.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorPLABSI.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorPLABSI.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorPLABSI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorPLABSI.setSelected(true);
         ChkAccorPLABSI.setFocusable(false);
@@ -964,7 +964,7 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         PanelAccorVAP.setPreferredSize(new java.awt.Dimension(590, 43));
         PanelAccorVAP.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccorVAP.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorVAP.setBackground(new java.awt.Color(245, 250, 245));
         ChkAccorVAP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccorVAP.setSelected(true);
         ChkAccorVAP.setFocusable(false);

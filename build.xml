@@ -94,26 +94,6 @@
         <mkdir dir="${dist.dir}/setting" />       
         <mkdir dir="${dist.dir}/suara" />         
         <mkdir dir="${dist.dir}/gambar" />       
-        <mkdir dir="${dist.dir}/lib" />
-        <copy todir="${dist.dir}/lib" overwrite="true">
-            <fileset dir="../lib">
-                <include name="javafx.*.jar" />
-                <include name="javafx.properties" />
-                <include name="glass.dll" />
-                <include name="prism_*.dll" />
-                <include name="javafx_*.dll" />
-                <include name="decora_sse.dll" />
-                <include name="fxplugins.dll" />
-                <include name="glib-lite.dll" />
-                <include name="gstreamer-lite.dll" />
-                <include name="jfxmedia.dll" />
-                <include name="jfxwebkit.dll" />
-                <include name="concrt140.dll" />
-                <include name="msvcp140*.dll" />
-                <include name="ucrtbase.dll" />
-                <include name="vcruntime140*.dll" />
-            </fileset>
-        </copy>
         <copy todir="${dist.dir}/report">
             <fileset dir="report/" includes="**/*.jrxml, **/*.jasper" />
         </copy>               

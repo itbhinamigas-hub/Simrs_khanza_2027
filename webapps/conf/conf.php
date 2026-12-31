@@ -81,39 +81,106 @@
     if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
         ob_start("ob_gzhandler",1048576);
     }
+    //parameter halaman modul webapps dikirim terenkripsi dan bertanda lewat iyem, parameter polos selain act dan action (dicek Khanza) tidak dipakai
+    $skripmodul=isset($_SERVER["SCRIPT_FILENAME"])?(string)$_SERVER["SCRIPT_FILENAME"]:"";
+    $foldermodul=($skripmodul==="")?false:realpath(dirname($skripmodul));
+    $folderwebapps=realpath(dirname(__DIR__));
+    if(($foldermodul!==false)&&($folderwebapps!==false)&&(strpos($foldermodul.DIRECTORY_SEPARATOR,$folderwebapps.DIRECTORY_SEPARATOR)===0)&&($foldermodul!==$folderwebapps)){
+        $berkasmodul=strtolower(basename($skripmodul));
+        $folderutama=strtolower(substr($foldermodul,strlen($folderwebapps)+1));
+        $folderutama=substr($folderutama,0,strcspn($folderutama,"/\\"));
+        if(!in_array($folderutama,array("billing","phpqrcode"),true)&&($berkasmodul!=="service.php")){
+            parse_str((string)(isset($_SERVER["QUERY_STRING"])?$_SERVER["QUERY_STRING"]:""),$inputpolos);
+            $izinpolos=array("act","action");
+            if($folderutama==="presensi"){
+                $izinpolos[]="page";
+            }
+            $actpolos=(isset($inputpolos["act"])&&is_string($inputpolos["act"]))?$inputpolos["act"]:"";
+            //halaman yang dibuka langsung dari Khanza tanpa iyemhybrid
+            if(($berkasmodul==="index.php")&&($foldermodul===realpath($folderwebapps.DIRECTORY_SEPARATOR.$folderutama))&&(
+               (($folderutama==="penggajian")&&in_array($actpolos,array("ListRiwayatPenghargaan","ListRiwayatSuratPeringatan","ListRiwayatSeminar","ListRiwayatGaji","ListRiwayatPendidikan","ListRiwayatPangkat","ListRiwayatPenelitian","ListPerpustakaanPenelitian","DetailBerkasPegawai"),true))||
+               (($folderutama==="ebook")&&in_array($actpolos,array("List","List2"),true)))){
+                $izinpolos=array_merge($izinpolos,array("keyword","nik","kategori"));
+            }
+            foreach($inputpolos as $kunciinput=>$nilaiinput){
+                if(($kunciinput!=="iyem")&&!in_array((string)$kunciinput,$izinpolos,true)){
+                    unset($_GET[$kunciinput]);
+                    if(!isset($_POST[$kunciinput])){
+                        unset($_REQUEST[$kunciinput]);
+                    }
+                }
+            }
+            if(isset($inputpolos["iyem"])){
+                $isiiyem=bukaIyemWeb(isset($_GET["iyem"])?$_GET["iyem"]:null);
+                //iyem polos hanya diterima halaman login (berisi kunci hybrid dari halaman utama webapps yang dicek sendiri oleh halaman login)
+                if(is_array($isiiyem)||(strpos($berkasmodul,"login")!==0)||!isset($_GET["iyem"])||!is_string($_GET["iyem"])){
+                    unset($_GET["iyem"]);
+                    if(!isset($_POST["iyem"])){
+                        unset($_REQUEST["iyem"]);
+                    }
+                }
+                if(is_array($isiiyem)){
+                    foreach($isiiyem as $kunciinput=>$nilaiinput){
+                        if(is_scalar($nilaiinput)&&!in_array((string)$kunciinput,array("act","action"),true)){
+                            $_GET[$kunciinput]=(string)$nilaiinput;
+                            if(!isset($_POST[$kunciinput])){
+                                $_REQUEST[$kunciinput]=(string)$nilaiinput;
+                            }
+                        }
+                    }
+                }
+            }
+            unset($inputpolos,$izinpolos,$actpolos,$isiiyem,$kunciinput,$nilaiinput);
+            ob_start("enkripsiLink");
+        }
+        unset($berkasmodul,$folderutama);
+    }
+    unset($skripmodul,$foldermodul,$folderwebapps);
     
     function host(){
         global $db_hostname;
         return $db_hostname;
     }
 
-    function  bukakoneksi(){
-     	global $db_hostname, $db_username, $db_password, $db_name;
-         try{
-             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
-         }catch(mysqli_sql_exception $e){
-             $konektor=false;
-         }
-         if(!$konektor){
-             die("<font color=red><h3>Not Connected ..!!</h3></font>");
-         }
-         try{
-             $db_select=mysqli_select_db($konektor, $db_name);
-         }catch(mysqli_sql_exception $e){
-             $db_select=false;
-         }
-         if(!$db_select){
-             mysqli_close($konektor);
-             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
-         }
-	return $konektor;
+    function bukakoneksi(){
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            return $konektorkhanza;
+        }
+
+        global $db_hostname, $db_username, $db_password, $db_name;
+
+        try{
+            $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+        }catch(mysqli_sql_exception $e){
+            $konektor=false;
+        }
+
+        if(!$konektor){
+            die("<font color=red><h3>Not Connected ..!!</h3></font>");
+        }
+
+        try{
+            $db_select=mysqli_select_db($konektor, $db_name);
+        }catch(mysqli_sql_exception $e){
+            $db_select=false;
+        }
+
+        if(!$db_select){
+            mysqli_close($konektor);
+            die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+        }
+
+        $konektorkhanza=$konektor;
+        return $konektor;
     }
      
     $sqlinjectionchars = array("=","-","'","\"","+"); //tambah sendiri
 
     function cleankar($dirty){
-	$clean = strtr($dirty??"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
-	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
+        $clean = strtr(isset($dirty)?$dirty:"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
+        return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
     
     function validUrl($url){
@@ -123,7 +190,7 @@
     }
     
     function validTeks($data){
-        $save=str_replace("'","",$data??"");
+        $save=str_replace("'","",isset($data)?$data:"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -176,7 +243,7 @@
     }
     
     function validTeks2($data){
-        $save=str_replace("'","",$data??"");
+        $save=str_replace("'","",isset($data)?$data:"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -228,7 +295,7 @@
     }
     
     function validTeks3($data){
-        $save=str_replace("'","",$data??"");
+        $save=str_replace("'","",isset($data)?$data:"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -280,13 +347,13 @@
     
     function validTeks4($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -341,13 +408,13 @@
     
     function validTeks5($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -401,13 +468,13 @@
     
     function validTeks6($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -458,13 +525,13 @@
     
     function validTeks7($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -573,13 +640,13 @@
 
     function validTeks8($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -629,13 +696,13 @@
     
     function validTeks9($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -789,15 +856,19 @@
     }
     
     function tutupkoneksi(){
-       global  $konektor;
-       mysqli_close($konektor);
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            mysqli_close($konektorkhanza);
+        }
+
+        $konektorkhanza=null;
     }
 
     function bukaquery($sql){    
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
         or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -809,7 +880,6 @@
     function bukaquery2($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -817,7 +887,6 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die("<br/><font color=red><b>Gagal..!!</b>");
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -825,7 +894,6 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -1215,7 +1283,6 @@
                 }
             }catch(mysqli_sql_exception $e){
             }
-            mysqli_close($konektor);
         }
         return $waktu;
     }
@@ -1225,6 +1292,128 @@
         return ($sekarang>0)&&ctype_digit((string)$berlaku)&&(intval($berlaku)>=$sekarang)&&(intval($berlaku)<=($sekarang+86400));
     }
     
+    function kunciIyemWeb($jenis){
+        static $kunci=array();
+        if(!isset($kunci[$jenis])){
+            $kunci[$jenis]=kunciHybridWeb("iyemweb|".$jenis);
+        }
+        return $kunci[$jenis];
+    }
+
+    function buatIyemWeb($isi){
+        $json=json_encode($isi);
+        if($json===false){
+            return false;
+        }
+        $ke=0;
+        do{
+            $iv=random_bytes(16);
+            $data=rtrim(strtr(base64_encode($iv.openssl_encrypt($json,"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,$iv)),"+/","-_"),"=");
+            $iyem=$data.".".substr(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),0,32);
+            $ke++;
+        }while(preg_match('/conf|pages/i',$iyem)&&($ke<50));
+        return $iyem;
+    }
+
+    function bukaIyemWeb($iyem){
+        if(!is_string($iyem)){
+            return null;
+        }
+        $titik=strrpos($iyem,".");
+        if($titik===false){
+            return null;
+        }
+        $data =substr($iyem,0,$titik);
+        $tanda=strtolower(substr($iyem,$titik+1));
+        if((strlen($tanda)!==32)||(!hash_equals(substr(hash_hmac("sha256","iyemweb|".$data,kunciIyemWeb("tanda")),0,32),$tanda))){
+            return null;
+        }
+        $biner=base64_decode(strtr($data,"-_","+/"),true);
+        if(($biner===false)||(strlen($biner)<32)){
+            return null;
+        }
+        $isi=json_decode((string)openssl_decrypt(substr($biner,16),"AES-256-CBC",kunciIyemWeb("enkripsi"),OPENSSL_RAW_DATA,substr($biner,0,16)),true);
+        return is_array($isi)?$isi:null;
+    }
+
+    function iyemUrl($url){
+        $tanya=strpos($url,"?");
+        if($tanya===false){
+            return $url;
+        }
+        $alamat=substr($url,0,$tanya);
+        if(preg_match('#^([a-z]+:)?//#i',$alamat)){
+            return $url;
+        }
+        parse_str(str_replace("&amp;","&",substr($url,$tanya+1)),$isi);
+        if(isset($isi["iyemhybrid"])){
+            return $url;
+        }
+        $act=isset($isi["act"])?$isi["act"]:null;
+        $aksi=isset($isi["action"])?$isi["action"]:null;
+        unset($isi["act"],$isi["action"]);
+        foreach($isi as $nilai){
+            if(!is_scalar($nilai)){
+                return $url;
+            }
+        }
+        if(isset($isi["iyem"])){
+            $isilama=bukaIyemWeb($isi["iyem"]);
+            if(is_array($isilama)){
+                if(count($isi)==1){
+                    return $url;
+                }
+                unset($isi["iyem"]);
+                $isi=$isi+$isilama;
+            }
+        }
+        if(count($isi)==0){
+            return $url;
+        }
+        $iyem=buatIyemWeb($isi);
+        if($iyem===false){
+            return $url;
+        }
+        return $alamat."?".(is_scalar($act)?"act=".rawurlencode((string)$act)."&":"").(is_scalar($aksi)?"action=".rawurlencode((string)$aksi)."&":"")."iyem=".$iyem;
+    }
+
+    function enkripsiLink($isi){
+        foreach(headers_list() as $header){
+            if((stripos($header,"content-type:")===0)&&(stripos($header,"text/html")===false)){
+                return $isi;
+            }
+        }
+        //link berkutip dibaca sampai kutip penutup karena nilainya boleh berspasi, link tanpa kutip sampai spasi, URL meta refresh sampai kutip
+        $linkjadi=array();
+        return preg_replace_callback('/((?:href|action)\s*=\s*)("[^"]*"|\'[^\']*\'|[^"\'\s>]+)|(;\s*URL\s*=\s*)([^"\'>]+)/i',function($m) use (&$linkjadi){
+            if(isset($m[3])&&($m[3]!=="")){
+                $awal=$m[3];
+                $kutip="";
+                $link=$m[4];
+            }else{
+                $awal=$m[1];
+                $kutip=$m[2][0];
+                if(($kutip==="\"")||($kutip==="'")){
+                    $link=substr($m[2],1,-1);
+                }else{
+                    $kutip="";
+                    $link=$m[2];
+                }
+            }
+            $tanya=strpos($link,"?");
+            $pagar=strpos($link,"#");
+            if(($tanya===false)||(($pagar!==false)&&($pagar<$tanya))){
+                return $m[0];
+            }
+            $bagian=($pagar===false)?"":substr($link,$pagar);
+            $link=($pagar===false)?$link:substr($link,0,$pagar);
+            if(!isset($linkjadi[$link])){
+                $linkjadi[$link]=iyemUrl($link);
+            }
+            return $awal.$kutip.$linkjadi[$link].$bagian.$kutip;
+        },$isi);
+    }
+
     function bukaIyemHybrid($iyem){
         $titik=strrpos($iyem,".");
         if($titik===false){

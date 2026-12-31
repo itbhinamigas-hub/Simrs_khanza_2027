@@ -299,7 +299,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
                 "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI",
-                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Nutrition Order Satu Sehat","[L]Mapping Diet Satu Sehat",
+                "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat",
                 "[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat","[L]Coverage/Kepesertaan Pasien Satu Sehat","[M]Pengkajian Awal Keperawatan Intensif Dewasa",
                 "[M]Master Masalah Keperawatan HCU/ICU","[M]Master Rencana Keperawatan HCU/ICU","[M]Pengkajian Awal Keperawatan Intensif Anak","[M]Master Masalah Keperawatan PICU",
                 "[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU",
@@ -2213,7 +2213,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());

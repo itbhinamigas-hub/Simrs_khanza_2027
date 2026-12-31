@@ -607,7 +607,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
         jPanel1.setOpaque(false);
         jPanel1.setLayout(new java.awt.GridLayout(1, 3));
 
-        jPanel2.setBackground(new java.awt.Color(245, 180, 245));
+        jPanel2.setBackground(new java.awt.Color(245, 250, 245));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), ".: Antrian Pasien 1 :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 70, 40))); // NOI18N
         jPanel2.setName("jPanel2"); // NOI18N
         jPanel2.setOpaque(false);
@@ -720,7 +720,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
 
         jPanel1.add(jPanel2);
 
-        jPanel3.setBackground(new java.awt.Color(245, 180, 245));
+        jPanel3.setBackground(new java.awt.Color(245, 250, 245));
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), ".: Antrian Pasien 2 :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 70, 40))); // NOI18N
         jPanel3.setName("jPanel3"); // NOI18N
         jPanel3.setOpaque(false);
@@ -833,7 +833,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
 
         jPanel1.add(jPanel3);
 
-        jPanel4.setBackground(new java.awt.Color(245, 180, 245));
+        jPanel4.setBackground(new java.awt.Color(245, 250, 245));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), ".: Antrian Pasien 3 :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 70, 40))); // NOI18N
         jPanel4.setName("jPanel4"); // NOI18N
         jPanel4.setOpaque(false);

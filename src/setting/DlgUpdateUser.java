@@ -4021,8 +4021,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[L]Kirim Diet Satu Sehat",satu_sehat_kirim_diet});
         }
 
-        if("[L]Kirim Nutrition Order Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Kirim Nutrition Order Satu Sehat",satu_sehat_kirim_nutritionorder});
+        if("[L]Kirim Permintaan Diet Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Kirim Permintaan Diet Satu Sehat",satu_sehat_kirim_nutritionorder});
         }
 
         if("[L]Mapping Diet Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -9132,7 +9132,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_kirim_diet='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
-            if("[L]Kirim Nutrition Order Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+            if("[L]Kirim Permintaan Diet Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_kirim_nutritionorder='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 

@@ -51,6 +51,11 @@ CREATE TABLE IF NOT EXISTS `ven_barang_medis` (
   CONSTRAINT `ven_barang_medis_ibfk_1` FOREIGN KEY (`kode_brng`) REFERENCES `databarang` (`kode_brng`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+SET @sik_schema_ddl = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'riwayat_barang_medis' AND INDEX_NAME = 'tanggal') = 0, 'ALTER TABLE `riwayat_barang_medis` ADD INDEX `tanggal` (`tanggal`)', 'DO 0');
+PREPARE sik_schema_stmt FROM @sik_schema_ddl;
+EXECUTE sik_schema_stmt;
+DEALLOCATE PREPARE sik_schema_stmt;
+
 SET @sik_schema_ddl = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'user' AND COLUMN_NAME = 'rencana_kebutuhan_obat') = 0, 'ALTER TABLE `user` ADD COLUMN `rencana_kebutuhan_obat` enum(''true'',''false'') DEFAULT NULL', 'DO 0');
 PREPARE sik_schema_stmt FROM @sik_schema_ddl;
 EXECUTE sik_schema_stmt;
@@ -85,4 +90,12 @@ SELECT
 FROM INFORMATION_SCHEMA.COLUMNS
 WHERE TABLE_SCHEMA = DATABASE()
   AND TABLE_NAME = 'user'
-  AND COLUMN_NAME = 'rencana_kebutuhan_obat';
+  AND COLUMN_NAME = 'rencana_kebutuhan_obat'
+UNION ALL
+SELECT
+    'riwayat_barang_medis.tanggal index' AS `migration_check`,
+    IF(COUNT(*) > 0, 'OK', 'MISSING') AS `status`
+FROM INFORMATION_SCHEMA.STATISTICS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND TABLE_NAME = 'riwayat_barang_medis'
+  AND INDEX_NAME = 'tanggal';

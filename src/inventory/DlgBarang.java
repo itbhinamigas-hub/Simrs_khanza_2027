@@ -435,7 +435,7 @@ public class DlgBarang extends javax.swing.JDialog {
         jPanel2.setPreferredSize(new java.awt.Dimension(816, 100));
         jPanel2.setLayout(new java.awt.BorderLayout(1, 1));
 
-        panelisi2.setBackground(new java.awt.Color(255, 150, 255));
+        panelisi2.setBackground(new java.awt.Color(245, 250, 245));
         panelisi2.setName("panelisi2"); // NOI18N
         panelisi2.setPreferredSize(new java.awt.Dimension(100, 44));
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));

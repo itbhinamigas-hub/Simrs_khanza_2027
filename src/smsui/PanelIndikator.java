@@ -54,7 +54,7 @@ public class PanelIndikator extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         baterai = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(245, 180, 245));
+        setBackground(new java.awt.Color(245, 250, 245));
         setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(237, 242, 232), 1, true), "Keterangan Modem/HP", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 2, 11), new java.awt.Color(50,50,50))); // NOI18N
         setOpaque(false);
         setLayout(new java.awt.BorderLayout());
